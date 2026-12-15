@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ContactVault is a personal contact manager. Sign in or create an account to manage your private contacts.">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>ContactVault | Sign in</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231e3a8a'/><text x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>CV</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <main id="main" class="auth-layout">
+    <section class="auth-intro" aria-labelledby="app-title">
+      <p class="brand"><span class="brand-mark" aria-hidden="true">CV</span> ContactVault</p>
+      <h1 id="app-title">Your contacts, kept private.</h1>
+      <p>Every account has its own address book. Add people, update their details, and find anyone in a few keystrokes.</p>
+    </section>
+
+    <section class="auth-card" aria-label="Account">
+      <div class="tabs" role="tablist" aria-label="Choose sign in or create account">
+        <button type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="tab-register" aria-controls="panel-register" aria-selected="false" tabindex="-1">Create account</button>
+      </div>
+
+      <div role="tabpanel" id="panel-login" aria-labelledby="tab-login">
+        <h2 class="visually-hidden">Sign in</h2>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="login" type="text" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <p class="form-message" id="login-message" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+        </form>
+      </div>
+
+      <div role="tabpanel" id="panel-register" aria-labelledby="tab-register" hidden>
+        <h2 class="visually-hidden">Create account</h2>
+        <form id="register-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-first">First name</label>
+              <input id="reg-first" name="firstName" type="text" autocomplete="given-name" maxlength="50" required>
+            </div>
+            <div class="field">
+              <label for="reg-last">Last name</label>
+              <input id="reg-last" name="lastName" type="text" autocomplete="family-name" maxlength="50" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <input id="reg-username" name="login" type="text" autocomplete="username" maxlength="50" required aria-describedby="reg-username-hint">
+            <p class="hint" id="reg-username-hint">3 to 50 characters: letters, numbers, dot, dash, or underscore.</p>
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="reg-password-hint">
+            <p class="hint" id="reg-password-hint">At least 8 characters.</p>
+          </div>
+          <div class="field">
+            <label for="reg-confirm">Confirm password</label>
+            <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" required>
+          </div>
+          <p class="form-message" id="register-message" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
