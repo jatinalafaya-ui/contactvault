@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage your ContactVault contacts: add, edit, delete, and search.">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>ContactVault | My contacts</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231e3a8a'/><text x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>CV</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <p class="brand"><span class="brand-mark" aria-hidden="true">CV</span> ContactVault</p>
+      <div class="topbar-user">
+        <span id="user-name"></span>
+        <button type="button" id="logout-btn" class="btn btn-ghost">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-head">
+      <h1>My contacts</h1>
+      <button type="button" id="add-btn" class="btn btn-primary">Add contact</button>
+    </div>
+
+    <form id="search-form" class="search" role="search">
+      <label for="search-input">Search contacts</label>
+      <div class="search-row">
+        <input id="search-input" type="search" placeholder="Name, email, or phone" autocomplete="off">
+        <button type="submit" class="btn btn-secondary">Search</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div class="table-wrap">
+      <table id="contacts-table" class="contacts-table">
+        <caption class="visually-hidden">Your contacts</caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Phone</th>
+            <th scope="col">Email</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="contacts-body"></tbody>
+      </table>
+    </div>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <p id="empty-text"></p>
+    </div>
+  </main>
+
+  <dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
+    <form id="contact-form" method="dialog" novalidate>
+      <h2 id="contact-dialog-title">Add contact</h2>
+      <input type="hidden" id="contact-id">
+      <div class="field-row">
+        <div class="field">
+          <label for="contact-first">First name</label>
+          <input id="contact-first" type="text" autocomplete="off" maxlength="50" required>
+        </div>
+        <div class="field">
+          <label for="contact-last">Last name <span class="optional">(optional)</span></label>
+          <input id="contact-last" type="text" autocomplete="off" maxlength="50">
+        </div>
+      </div>
+      <div class="field">
+        <label for="contact-phone">Phone</label>
+        <input id="contact-phone" type="tel" autocomplete="off" maxlength="20" aria-describedby="contact-need-one">
+      </div>
+      <div class="field">
+        <label for="contact-email">Email</label>
+        <input id="contact-email" type="email" autocomplete="off" maxlength="100" aria-describedby="contact-need-one">
+      </div>
+      <p class="hint" id="contact-need-one">Enter at least a phone number or an email address.</p>
+      <p class="form-message" id="contact-message" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="contact-save">Save contact</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-dialog-title">
+    <h2 id="delete-dialog-title">Delete contact?</h2>
+    <p id="delete-text"></p>
+    <p class="form-message" id="delete-message" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+      <button type="button" class="btn btn-danger" id="delete-confirm">Delete</button>
+    </div>
+  </dialog>
+
+  <script src="js/api.js"></script>
+  <script src="js/contacts.js"></script>
+</body>
+</html>
