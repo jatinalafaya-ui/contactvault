@@ -7,7 +7,7 @@ info:
     and paste it in. **SearchContacts** only returns the logged-in user's contacts.
   version: 1.0.0
 servers:
-  - url: http://192.241.145.181/LAMPAPI
+  - url: https://contactvaultjp.xyz/LAMPAPI
     description: Production droplet (DigitalOcean)
 tags:
   - name: Auth

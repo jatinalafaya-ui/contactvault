@@ -4,6 +4,8 @@ A personal contact manager for the COP 4331C Small Project (Fall 2026). Each use
 
 Built on the LAMP stack with no frameworks: vanilla HTML/CSS/JavaScript on the front end, PHP 8 endpoints that take and return JSON, and MySQL 8.
 
+Live at https://contactvaultjp.xyz (demo login `demo` / `Knights-Demo-2026`). The API is documented on SwaggerHub: https://app.swaggerhub.com/apis/jatinphalswal/contactvault-api/1.0.0
+
 ## Repository layout
 
 ```
@@ -80,7 +82,7 @@ Tested on the DigitalOcean LAMP droplet (Ubuntu 24.04, Apache 2.4, PHP 8.4 with 
 5. HTTPS, once the domain's A record points at the droplet:
 
    ```bash
-   sudo certbot --apache -d example.xyz -d www.example.xyz --redirect
+   sudo certbot --apache -d contactvaultjp.xyz -d www.contactvaultjp.xyz --redirect
    ```
 
 ## Running locally
