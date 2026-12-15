@@ -1,0 +1,183 @@
+openapi: 3.0.3
+info:
+  title: ContactVault API
+  description: |
+    API for ContactVault, a personal contact manager (COP 4331C Small Project).
+    Call **Login** first, copy the `token` from the response, click **Authorize**,
+    and paste it in. **SearchContacts** only returns the logged-in user's contacts.
+  version: 1.0.0
+servers:
+  - url: http://192.241.145.181/LAMPAPI
+    description: Production droplet (DigitalOcean)
+tags:
+  - name: Auth
+  - name: Contacts
+paths:
+  /Login.php:
+    post:
+      tags: [Auth]
+      summary: Log in and get a token
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              login: demo
+              password: Knights-Demo-2026
+      responses:
+        '200':
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+              example:
+                id: 1
+                firstName: Demo
+                lastName: Account
+                token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjF9.signature
+                error: ''
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Wrong username or password
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Incorrect username or password
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+  /SearchContacts.php:
+    get:
+      tags: [Contacts]
+      summary: Search the logged-in user's contacts (partial match)
+      description: |
+        Case-insensitive partial match on first name, last name, email, and phone.
+        Every word has to match somewhere, so `jo sm` finds John Smith. A number
+        like `407555` also matches phones stored with formatting, like (407) 555-0142.
+        An empty search returns all of the user's contacts (up to 100).
+      operationId: searchContacts
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: search
+          in: query
+          required: false
+          description: Text to search for. Leave empty to list everything.
+          schema:
+            type: string
+            maxLength: 100
+          example: ro
+      responses:
+        '200':
+          description: Matching contacts (the list is empty when nothing matches)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+              example:
+                results:
+                  - id: 6
+                    firstName: Tyler
+                    lastName: Brooks
+                    phone: (561) 555-0123
+                    email: tbrooks@example.com
+                  - id: 7
+                    firstName: Sofia
+                    lastName: Rossi
+                    phone: (407) 555-0164
+                    email: sofia.rossi@example.com
+                count: 2
+                error: ''
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Missing, invalid, or expired token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Missing or invalid Authorization header
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    BadRequest:
+      description: Invalid input
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    MethodNotAllowed:
+      description: Wrong HTTP method for this endpoint
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Method not allowed
+  schemas:
+    LoginRequest:
+      type: object
+      required: [login, password]
+      properties:
+        login:
+          type: string
+          maxLength: 50
+        password:
+          type: string
+          format: password
+    LoginResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        firstName:
+          type: string
+        lastName:
+          type: string
+        token:
+          type: string
+          description: 'HS256 JWT, valid for 8 hours. Send it as the header Authorization: Bearer <token>.'
+        error:
+          type: string
+    Contact:
+      type: object
+      properties:
+        id:
+          type: integer
+        firstName:
+          type: string
+        lastName:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+    SearchResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Contact'
+        count:
+          type: integer
+        error:
+          type: string
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
