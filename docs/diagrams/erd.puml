@@ -1,0 +1,43 @@
+@startuml erd
+!include _style.iuml
+hide circle
+skinparam classFontColor #1E3A8A
+skinparam noteBackgroundColor #FFFBEB
+skinparam noteBorderColor #F59E0B
+skinparam classFontStyle bold
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A8A
+  HeaderBackgroundColor #DBEAFE
+  FontColor #1E3A8A
+  AttributeFontColor #111827
+  BorderThickness 1.5
+}
+entity "Users" as users {
+  * **ID** : INT <<PK, AUTO_INCREMENT>>
+  --
+  * FirstName : VARCHAR(50)
+  * LastName : VARCHAR(50)
+  * Login : VARCHAR(50) <<UNIQUE>>
+  * Password : VARCHAR(255) <<bcrypt hash>>
+  * DateCreated : DATETIME
+    DateLastLoggedIn : DATETIME
+}
+entity "Contacts" as contacts {
+  * **ID** : INT <<PK, AUTO_INCREMENT>>
+  --
+  * UserID : INT «FK: Users.ID»
+  * FirstName : VARCHAR(50)
+    LastName : VARCHAR(50)
+    Phone : VARCHAR(20)
+    Email : VARCHAR(100)
+  * DateCreated : DATETIME
+  * DateUpdated : DATETIME
+}
+users ||--o{ contacts : "owns"
+note bottom of contacts
+  ON DELETE CASCADE
+  Index (UserID, LastName, FirstName)
+end note
+@enduml

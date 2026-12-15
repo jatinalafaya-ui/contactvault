@@ -1,0 +1,52 @@
+@startuml activity
+!include _style.iuml
+skinparam defaultFontSize 21
+skinparam ArrowThickness 1.8
+skinparam activity {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A8A
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #1E3A8A
+}
+skinparam swimlaneBorderColor #9CA3AF
+skinparam swimlaneTitleFontStyle bold
+|User|
+start
+:Fill in contact form,
+click "Save contact";
+|Browser (contacts.js)|
+if (First name and phone
+or email valid?) then (no)
+  :Show error next to field;
+  stop
+else (yes)
+endif
+|Browser (contacts.js)|
+:POST /LAMPAPI/AddContact.php
+JSON body + Bearer token;
+|PHP API|
+if (Token valid and not expired?) then (no)
+  :Return 401;
+  |Browser (contacts.js)|
+  :Clear session, go to sign-in page;
+  stop
+else (yes)
+endif
+|PHP API|
+if (Server-side validation passes?) then (no)
+  :Return 400 with message;
+  |Browser (contacts.js)|
+  :Show message in dialog;
+  stop
+else (yes)
+endif
+|MySQL|
+:INSERT INTO Contacts
+(UserID from token);
+|PHP API|
+:Return 201 with new contact;
+|Browser (contacts.js)|
+:Close dialog, re-run search,
+announce "<name> added";
+stop
+@enduml

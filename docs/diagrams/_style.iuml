@@ -1,0 +1,7 @@
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam ArrowColor #1E3A8A
+skinparam ArrowThickness 1.4
+skinparam backgroundColor #FFFFFF

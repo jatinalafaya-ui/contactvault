@@ -1,0 +1,47 @@
+@startuml sequence
+!include _style.iuml
+skinparam sequence {
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantBorderColor #1E3A8A
+  ActorBorderColor #1E3A8A
+  ActorBackgroundColor #FFFFFF
+  LifeLineBorderColor #9CA3AF
+  LifeLineBackgroundColor #DBEAFE
+  GroupBorderColor #6B7280
+  GroupBackgroundColor #F9FAFB
+}
+skinparam database {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A8A
+}
+hide footbox
+autonumber
+actor User
+participant "contacts.js\n(browser)" as JS
+participant "SearchContacts.php" as API
+participant "auth.php" as AUTH
+database "MySQL\nContactVault" as DB
+User -> JS : type "ro" in search box
+JS -> JS : wait 300 ms (debounce)
+JS -> API : GET /LAMPAPI/SearchContacts.php?search=ro\nAuthorization: Bearer <token>
+activate API
+API -> AUTH : requireUserId()
+activate AUTH
+AUTH -> AUTH : verifyToken(token)
+alt token missing, forged, or expired
+  AUTH --> API : 401 error
+  API --> JS : 401 {"error": "..."}
+  JS --> User : redirect to sign-in page
+else token valid
+  AUTH --> API : userId
+  deactivate AUTH
+  API -> DB : SELECT ... WHERE UserID = ?\nAND (FirstName LIKE ? OR LastName LIKE ?\nOR Email LIKE ? OR Phone LIKE ?)
+  activate DB
+  DB --> API : matching rows
+  deactivate DB
+  API --> JS : 200 {"results": [...], "count": 2, "error": ""}
+  deactivate API
+  JS -> JS : renderContacts(results)
+  JS --> User : table updates: 2 contacts found for "ro"
+end
+@enduml

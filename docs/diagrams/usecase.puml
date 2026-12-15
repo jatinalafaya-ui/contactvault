@@ -1,0 +1,36 @@
+@startuml usecase
+!include _style.iuml
+left to right direction
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #1E3A8A
+  BorderThickness 1.4
+}
+skinparam actorBorderColor #1E3A8A
+skinparam actorBackgroundColor #FFFFFF
+skinparam rectangle {
+  BorderColor #6B7280
+  BackgroundColor #FFFFFF
+}
+actor "Visitor" as visitor
+actor "Registered User" as user
+visitor <|-- user
+rectangle "ContactVault" {
+  usecase "Add contact" as UC4
+  usecase "Edit contact" as UC5
+  usecase "Search contacts" as UC3
+  usecase "Delete contact" as UC6
+  usecase "Log out" as UC7
+  usecase "Create account" as UC1
+  usecase "Log in" as UC2
+}
+user --> UC4
+user --> UC5
+user --> UC3
+user --> UC6
+user --> UC7
+visitor --> UC1
+visitor --> UC2
+UC5 .> UC3 : <<include>>
+UC6 .> UC3 : <<include>>
+@enduml
